@@ -6,7 +6,11 @@ import type { TextSegment } from "@/content/home";
 // Rises in on scroll like case study text (Reveal "text" preset).
 export function StatementParagraph({ segments }: { segments: TextSegment[] }) {
   return (
-    <Reveal as="p" preset="text" className="mx-auto w-full max-w-5xl font-manrope text-2xl font-medium leading-[1.5] tracking-[-0.03em] text-portfolio-grey-900 sm:text-[40px]">
+    <Reveal
+      as="p"
+      preset="text"
+      className="mx-auto w-full max-w-5xl font-manrope text-2xl font-medium leading-[1.5] tracking-[-0.03em] text-portfolio-grey-900 sm:text-[40px]"
+    >
       {segments.map((segment, index) =>
         segment.bold ? (
           <strong key={index} className="font-bold">

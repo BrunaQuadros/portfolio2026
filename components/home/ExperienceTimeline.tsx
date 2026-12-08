@@ -27,7 +27,7 @@ export function ExperienceTimeline({ entries }: { entries: ExperienceEntry[] }) 
   return (
     <ol ref={listRef} aria-label="Work experience" className="flex flex-col gap-6 lg:mx-auto lg:gap-20">
       {entries.map((entry) => (
-        <li key={entry.dates} className="group flex items-center gap-4 lg:items-start">
+        <li key={entry.company} className="group flex items-center gap-4 lg:items-start">
           {/* Desktop dates column, right-aligned against the dot */}
           <p className="hidden w-40 shrink-0 text-right lg:mr-7 font-manrope text-lg font-bold text-portfolio-grey-900 lg:block">
             {entry.dates}
@@ -69,7 +69,9 @@ export function ExperienceTimeline({ entries }: { entries: ExperienceEntry[] }) 
             {/* Mobile date, above the role */}
             <p className="text-sm text-portfolio-grey-600 lg:hidden">{entry.dates}</p>
             <p className="text-lg text-portfolio-grey-900">{entry.role}</p>
-            <p className="text-base font-semibold text-portfolio-grey-500">{entry.company}</p>
+            <p className="text-base font-semibold text-portfolio-grey-500">
+              {entry.company} · {entry.field}
+            </p>
           </div>
         </li>
       ))}

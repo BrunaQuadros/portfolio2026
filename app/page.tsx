@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { home } from "@/content/home";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
+import { ArchiveProjects } from "@/components/home/ArchiveProjects";
 import { ProjectCard } from "@/components/home/ProjectCard";
+import { ProjectStack } from "@/components/home/ProjectStack";
 import { ExperienceTimeline } from "@/components/home/ExperienceTimeline";
 import { StatementParagraph } from "@/components/home/StatementParagraph";
 import { DotGrid } from "@/components/home/DotGrid";
-import { HeroBrowserCardPhrase } from "@/components/home/HeroBrowserCard";
-import { Reveal, RevealNoScript } from "@/components/motion/Reveal";
+import { ClosingContact } from "@/components/home/ClosingContact";
+import { HeroBrowserCard } from "@/components/home/HeroBrowserCard";
+import { RevealNoScript } from "@/components/motion/Reveal";
 
 // Link preview for the homepage (WhatsApp, Telegram, LinkedIn, Slack...):
 // shows the name as the title and "Product Designer" underneath. Set here,
@@ -103,7 +106,7 @@ function HeroInlineImage({
 }
 
 export default function Home() {
-  const { header, hero, projects, experienceIntro, experience, experienceOutro } = home;
+  const { header, hero, projects, archiveIntro, archive, experienceIntro, experience, closing } = home;
 
   return (
     // `relative isolate` so the dot grid can sit behind every block on the
@@ -116,55 +119,67 @@ export default function Home() {
       <SiteHeader {...header} />
 
       <main className="mx-auto flex w-full max-w-[1220px] flex-col gap-24 px-4 pb-32 pt-24 sm:px-10 lg:gap-[106px] lg:pt-[271px]">
-        {/* Hero sentence. One h1 with inline images; desktop line breaks
-            give three lines (after "charismatic" and "across"), phones wrap naturally.
-            From lg: the size is 5.7vw capped at text-hero (70px, same as the case
+        {/* Hero sentence. One h1 with inline images and no fixed line
+            breaks: every line takes as many words as fit. From lg: it runs 40px
+            wider on the right (to the edge of the cards) so "consumer" fits on
+            the second line.
+            From lg: the size is 5.6vw capped at text-hero (70px, same as the case
             study titles), so small laptops shrink it instead of breaking a line.
             Left-aligned with the text inside the project cards below: the cards
             pad their copy 24px (phones), 0 net from sm: (40px padding minus the
             40px breakout) and 40px net from 1220px (80px minus 40px), the width
             where the cards go side by side. */}
         {/* Landing: the sentence fades in (no movement) just after the header drops in. */}
-        <h1 className="motion-safe:animate-text-fade motion-safe:[animation-delay:200ms] w-full px-6 sm:px-0 lg:pl-10 font-manrope text-[11vw] font-semibold leading-[1.4] tracking-[-0.04em] text-portfolio-grey-900 sm:text-[7vw] lg:text-[length:min(5.7vw,var(--text-hero))]">
+        <h1 className="motion-safe:animate-text-fade motion-safe:[animation-delay:200ms] w-full px-6 sm:px-0 lg:w-[calc(100%+2.5rem)] lg:pl-10 font-manrope text-[11vw] font-semibold leading-[1.4] tracking-[-0.04em] text-portfolio-grey-900 sm:text-[7vw] lg:text-[length:min(5.6vw,var(--text-hero))]">
           {/* Decorative 3D hand (empty alt), 1em: 20% smaller than the Faircado hero star.
               align -0.14em centers it on the capital letters (Manrope caps ~0.72em tall). */}
           <HeroInlineImage src={hero.wave.src} alt={hero.wave.alt} sizeClass="size-[1em]" alignClass="align-[-0.14em]" hoverClass={HAND_WAVE} />
           {hero.greeting}{" "}
           <HeroInlineImage src={hero.portrait.src} alt={hero.portrait.alt} hoverSrc={hero.portrait.hoverSrc} darkSrc={hero.portrait.darkSrc} sizeClass="size-[1.35em]" rounded />{" "}
-          {hero.intro}
-          <br className="hidden lg:inline" />{" "}
-          <HeroBrowserCardPhrase text={hero.accent} className="text-portfolio-burgundy" /> {hero.across}
-          <br className="hidden lg:inline" />{" "}
-          {hero.rest}
+          <span className="text-portfolio-green">{hero.accent}</span> {hero.across} {hero.fields}{" "}
+          <HeroBrowserCard /> {hero.lastField}
         </h1>
 
         {/* Full-bleed container (DESIGN.md "Layout Containers"): breaks out of
             the section padding from sm: up so the panel reaches 1220px. Cards
             are spaced like case study sections (96px, 128px from sm:). */}
-        <section
-          aria-label="Selected work"
+        <ProjectStack
+          label="Selected work"
           // Landing: the first card's grey panel rises from below, last.
           // lg:-mt-10: 66px below the hero on desktop instead of the page's
-          // 106px gap (owner's direction 2026-11-23); the gap below stays 106px.
+          // 106px gap (owner's direction 2026-11-23); the gap below is set
+          // on the next section.
           className="lg:-mt-10 motion-safe:[&>:first-child]:animate-hero-card-rise motion-safe:[&>:first-child]:[animation-delay:450ms] flex flex-col gap-24 sm:gap-32 sm:-mx-10 sm:w-[calc(100%+5rem)]"
         >
-          {/* Cards after the first rise in on scroll like case study cards
-              (Reveal "card" preset). The first keeps its landing rise. */}
-          {projects.map((project, i) => (
-            <Reveal key={project.href} preset="card" disabled={i === 0}>
-              <ProjectCard {...project} />
-            </Reveal>
+          {/* Desktop: the cards stack while scrolling. Phones: they rise in. */}
+          {projects.map((project) => (
+            <ProjectCard key={project.href} {...project} />
           ))}
-        </section>
+        </ProjectStack>
 
-        {/* About: experience paragraph, work timeline, closing paragraph.
+        {/* About: paragraph and work timeline, paragraph and older projects.
             96px apart on phones, 128px from lg:. On phones the 24px side
-            padding lines the text up with the hero and the card copy. */}
-        <section aria-label="Experience" className="flex flex-col gap-24 px-6 sm:px-0 lg:gap-32">
+            padding lines the text up with the hero and the card copy.
+            lg:mt-[86px]: 192px below the case studies on desktop (106px page
+            gap + 86px), the same space as above the closing section. */}
+        <section aria-label="Experience and other projects" className="flex flex-col gap-24 px-6 sm:px-0 lg:mt-[86px] lg:gap-32">
           <StatementParagraph segments={experienceIntro} />
           <ExperienceTimeline entries={experience} />
-          <StatementParagraph segments={experienceOutro} />
+          {/* Closer together: the paragraph introduces these projects */}
+          <div className="flex flex-col gap-12 lg:gap-16">
+            <StatementParagraph segments={archiveIntro} />
+            <ArchiveProjects {...archive} />
+          </div>
         </section>
+
+        {/* Closing: "Let's connect, I'm only one click away" + LinkedIn and
+            Email pill buttons. */}
+        <ClosingContact
+          line1={closing.line1}
+          line2={closing.line2}
+          linkedin={{ label: closing.linkedinLabel, href: header.linkedin.href }}
+          email={{ label: closing.emailLabel, address: header.contact.email, copiedLabel: closing.copiedLabel }}
+        />
       </main>
     </div>
   );

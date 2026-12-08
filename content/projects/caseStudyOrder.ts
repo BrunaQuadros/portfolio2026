@@ -4,6 +4,8 @@
 export const caseStudyOrder = [
   { slug: "faircado", name: "Faircado", href: "/case-studies/faircado" },
   { slug: "eco-mio", name: "eco.mio", href: "/case-studies/eco-mio" },
+  // Coming soon, add back when it is published:
+  // { slug: "invest-like-a-woman", name: "ILG", href: "/case-studies/invest-like-a-woman" },
 ];
 
 // Heading above the next case study's card at the end of each case study.

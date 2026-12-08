@@ -177,7 +177,7 @@ function useIsLg(enabled: boolean) {
 export function RevealNoScript() {
   return (
     <noscript>
-      <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+      <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
     </noscript>
   );
 }

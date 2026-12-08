@@ -473,3 +473,32 @@ export type EcoMioContent = {
     testimonials: (Testimonial & { number: string })[];
   };
 };
+
+type ScreenImage = { src: string; alt: string; width: number; height: number };
+type TitleAndSubtitle = { title: string; subtitle: string };
+
+export type InvestLikeAWomanContent = {
+  sectionNav: SectionNavItem[];
+  meta: { slug: string; title: string; description: string; year: string };
+  hero: {
+    logo: { src: string; alt: string };
+    headingLine1: string;
+    headingLine2: string;
+    description: RichSegment[];
+    image: ScreenImage;
+  };
+  roleInfo: {
+    role: TitleAndSubtitle;
+    timeline: TitleAndSubtitle;
+    team: TitleAndSubtitle;
+    space: TitleAndSubtitle;
+    impact: RichSegment[][];
+  };
+  context: { eyebrow: string; heading: string; paragraphs: RichSegment[][]; challenge: RichSegment[] };
+  approach: { eyebrow: string; heading: string; cards: { heading: string; body: string }[] };
+  solution: {
+    eyebrow: string;
+    heading: string;
+    blocks: { heading: string; body: string; image: ScreenImage }[];
+  };
+};

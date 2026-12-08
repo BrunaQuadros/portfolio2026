@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Manrope, Inter, Hanken_Grotesk, Caveat } from "next/font/google";
+import { Geist, Geist_Mono, Manrope, Inter, Hanken_Grotesk, Caveat, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeToggle } from "@/components/navigation/ThemeToggle";
 import "./globals.css";
 
@@ -41,6 +41,25 @@ const caveat = Caveat({
   weight: "700",
 });
 
+// Homepage only, to match its reference: Plus Jakarta Sans for the closing
+// heading ("Let's connect"), and Inter with its optical size axis so the
+// statement paragraphs and closing buttons can use the tighter "Display"
+// drawing. Separate from interDisplay above so the case study numbers keep
+// their look. Not preloaded, because they are used far down the page.
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta-sans",
+  subsets: ["latin"],
+  weight: "600",
+  preload: false,
+});
+
+const interOptical = Inter({
+  variable: "--font-inter-optical",
+  subsets: ["latin"],
+  axes: ["opsz"],
+  preload: false,
+});
+
 export const metadata: Metadata = {
   // Browser tab title for the homepage (case studies set their own).
   title: "Bruna Todeschini de Quadros | Product Designer",
@@ -66,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       // The theme script adds the "dark" class before React loads.
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${interDisplay.variable} ${hankenGrotesk.variable} ${caveat.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${interDisplay.variable} ${hankenGrotesk.variable} ${caveat.variable} ${plusJakartaSans.variable} ${interOptical.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

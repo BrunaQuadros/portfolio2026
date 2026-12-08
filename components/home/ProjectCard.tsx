@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { HomeProjectCard } from "@/content/home";
+import { ComingSoonCard } from "@/components/home/ComingSoonCard";
 import { ProjectMediaPanel } from "@/components/home/ProjectMediaPanel";
 import { ProjectMediaPhones } from "@/components/home/ProjectMediaPhones";
 
@@ -8,7 +9,13 @@ import { ProjectMediaPhones } from "@/components/home/ProjectMediaPhones";
 // three highlights on the left, a media block on the right (two phones or a
 // brand-colored panel, see ProjectMediaPhones / ProjectMediaPanel). The whole panel is one link to the case study. Built for the
 // Faircado card, reused for every project added to the homepage.
+// With `comingSoonLabel` the card is not a link (see ComingSoonCard).
 type ProjectCardProps = HomeProjectCard;
+
+const CARD =
+  "flex w-full flex-col gap-12 rounded-case-mobile bg-portfolio-grey-50 p-6 sm:rounded-case-3xl sm:p-10 lg:flex-row lg:items-stretch lg:justify-between lg:p-20";
+const CARD_LINK =
+  "group transition-colors duration-300 ease-out hover:bg-portfolio-grey-100 focus-visible:bg-portfolio-grey-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-portfolio-pink-500";
 
 export function ProjectCard({
   href,
@@ -19,20 +26,15 @@ export function ProjectCard({
   descriptionLine2,
   highlights,
   media,
+  comingSoonLabel,
 }: ProjectCardProps) {
   // Phone mockups use the two approved sizes from DESIGN.md: 250 x 541 on
   // desktop, 190 x 411 below lg.
-  return (
-    <Link
-      href={href}
-      // Hover-play videos inside the card (AutoPlayVideo playOnHover) start
-      // when the pointer enters anywhere on the card, not only the video.
-      data-video-hover-area
-      className="group flex w-full flex-col gap-12 rounded-case-mobile bg-portfolio-grey-50 p-6 transition-colors duration-300 ease-out hover:bg-portfolio-grey-100 focus-visible:bg-portfolio-grey-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-portfolio-pink-500 sm:rounded-case-3xl sm:p-10 lg:flex-row lg:items-stretch lg:justify-between lg:p-20"
-    >
+  const content = (
+    <>
       <div className="flex flex-col justify-between gap-12 lg:w-[480px] lg:shrink-0">
         <div className="flex flex-col gap-8">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {company.logoBackgroundClass ? (
               // Logo inset on a brand-colored 32px tile with 8px corners.
               <span className={`flex size-8 items-center justify-center rounded-md ${company.logoBackgroundClass}`}>
@@ -44,6 +46,13 @@ export function ProjectCard({
             <span className="font-manrope text-[18px] font-bold leading-[28px] text-portfolio-grey-900">
               {company.name}
             </span>
+            {comingSoonLabel ? (
+              // Visible on touch screens. With a mouse the cursor says it, so
+              // this is only read by screen readers.
+              <span className="rounded-full bg-portfolio-green px-3 py-1 font-manrope text-xs font-bold text-white dark:text-portfolio-ink pointer-fine:sr-only">
+                {comingSoonLabel}
+              </span>
+            ) : null}
           </div>
           <div className="flex flex-col gap-3 text-portfolio-grey-900">
             <h2 className="font-manrope text-[32px] font-bold leading-[1.2] tracking-[-0.03em] sm:text-[40px] sm:leading-[48px]">
@@ -88,6 +97,22 @@ export function ProjectCard({
           bordered={media.bordered}
         />
       )}
+    </>
+  );
+
+  if (comingSoonLabel) {
+    return (
+      <ComingSoonCard label={comingSoonLabel} className={CARD}>
+        {content}
+      </ComingSoonCard>
+    );
+  }
+
+  return (
+    // data-video-hover-area: hover-play videos inside the card (AutoPlayVideo
+    // playOnHover) start when the pointer enters anywhere on the card.
+    <Link href={href} data-video-hover-area className={`${CARD} ${CARD_LINK}`}>
+      {content}
     </Link>
   );
 }

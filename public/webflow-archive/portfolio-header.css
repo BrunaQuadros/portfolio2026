@@ -1,0 +1,70 @@
+/* The current portfolio's logo and close button, for the two old Webflow
+   pages. These pages can't use the React components, so this copies the look
+   of SiteHeader.tsx (rolling name) and ExitButton.tsx. If those change, change
+   this file too. */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/webflow-archive/fonts/manrope-bold.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Logo: white because it sits on the dark hero. Scrolls away with the page,
+   like on the homepage. Two lines show; on hover the name rolls up one line. */
+.portfolio-logo {
+  position: absolute;
+  top: 24px;
+  left: 5%;
+  z-index: 50;
+  display: block;
+  height: 1.8667em;
+  clip-path: inset(0 -1em -1em -1em);
+  font-family: Manrope, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 0.9333;
+  letter-spacing: -0.04em;
+  color: #fff;
+  text-decoration: none;
+}
+.portfolio-logo-lines { display: flex; flex-direction: column; transition: transform 300ms ease-out; }
+.portfolio-logo-lines span:last-child { opacity: 0; transition: opacity 300ms ease-out; }
+.portfolio-logo:hover .portfolio-logo-lines,
+.portfolio-logo:focus-visible .portfolio-logo-lines { transform: translateY(-0.9333em); }
+.portfolio-logo:hover .portfolio-logo-lines span:last-child,
+.portfolio-logo:focus-visible .portfolio-logo-lines span:last-child { opacity: 1; }
+.portfolio-logo:focus-visible { outline: 2px solid #e53b7d; outline-offset: 4px; }
+
+/* Close button: stays in the corner while scrolling. Solid light grey
+   (portfolio-grey-100) so it shows on both dark and light sections. */
+.portfolio-close {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #f0f0f0;
+  color: #121212;
+  transition: background-color 150ms;
+}
+.portfolio-close:hover { background: #e7e7e7; }
+.portfolio-close:focus-visible { outline: 2px solid #e53b7d; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-logo-lines, .portfolio-logo-lines span:last-child { transition: none; }
+  .portfolio-logo:hover .portfolio-logo-lines, .portfolio-logo:focus-visible .portfolio-logo-lines { transform: none; }
+  .portfolio-logo:hover .portfolio-logo-lines span:last-child,
+  .portfolio-logo:focus-visible .portfolio-logo-lines span:last-child { opacity: 0; }
+}
+
+/* No sideways scrolling: the wireframe rows are as wide as the window including
+   its scrollbar, so they stuck out by a few pixels. "clip" and not "hidden",
+   because hidden would break the sticky sections on Impact Hero. */
+.page-wrapper { overflow-x: clip; }

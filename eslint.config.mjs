@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Original scripts of the old Webflow pages, not our code.
+    "public/webflow-archive/**",
   ]),
 ]);
 

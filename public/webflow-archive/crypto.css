@@ -1,0 +1,77 @@
+/* Crypto case study only. Everything else comes from webflow.css, shared with
+   GridLink and Impact Hero. Colors are the Crypto app's own, from its Figma file. */
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/webflow-archive/fonts/inter-latin.woff2) format('woff2');
+}
+
+/* Hero: tilted phone on the left, app name on the right (on phones the name comes first) */
+.crypto-hero {
+  overflow: hidden;
+  background: radial-gradient(circle at 28% 50%, #5b2174 0%, #38204a 28%, #211d28 60%);
+}
+.crypto-hero_grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 6rem 0 4rem;
+}
+.crypto-hero_title {
+  position: relative;
+  width: max-content;
+  margin: 0;
+  font-family: Inter, sans-serif;
+  font-size: clamp(4rem, 9vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #efefff;
+}
+.crypto-hero_logo { position: absolute; top: -0.2em; right: -0.25em; width: 0.32em; height: auto; }
+.crypto-hero_text { margin: 1rem 0 0; font-family: Inter, sans-serif; font-size: clamp(1.125rem, 1.8vw, 1.5rem); font-weight: 500; color: #efefff; }
+.crypto-hero_phone { width: 100%; max-width: 19rem; height: auto; justify-self: start; order: -1; }
+
+.crypto-overview_phone { width: 16rem; height: auto; }
+
+/* Dark sections and accents: Crypto purple and pink instead of GridLink green */
+.section_userflow, .section_wireframes { background: #211d28; }
+.section_userflow .padding-section-large { padding-bottom: 2rem; }
+.crypto-sitemap { display: block; margin-top: 4rem; }
+
+/* The image tags carry their real size, so the browser can save the space */
+.imagegrid, .cta23_image { height: auto; }
+
+/* Goal cards: darker at the bottom, so the white text is readable on the images */
+.layout423_image-wrapper::after { content: ''; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, #211d28e6 65%); }
+
+/* Tall phone wireframes: one narrow sliding row instead of two wide ones */
+.crypto-wireframes { align-items: start; }
+/* All the same height: the longer ones are cut at the bottom, like on a phone */
+.crypto-wireframes .layout414_image { display: block; height: auto; aspect-ratio: 388 / 840; object-fit: cover; object-position: top; }
+.crypto-wireframes .layout414_image-wrapper { width: 14vw; }
+
+/* Final screens: six phones lined up, three per row */
+.crypto-screens { background: radial-gradient(ellipse at 50% 50%, #43205a 0%, #211d28 70%); color: #fff; }
+.crypto-screens_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem 3rem; margin: 0; padding: 0; list-style: none; text-align: center; }
+.crypto-screens h3 { margin: 0 0 0.25rem; color: #fff; }
+.crypto-screens_phone { display: block; width: 100%; max-width: 16rem; height: auto; margin: 0 auto 1.5rem; }
+
+/* Dashboard: dark version, then light */
+.crypto-dashboard_image { display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 2px 30px #0003; }
+.crypto-dashboard_image + .crypto-dashboard_image { margin-top: 3rem; }
+
+@media (max-width: 767px) {
+  .crypto-screens_grid { grid-template-columns: 1fr 1fr; gap: 2.5rem 1rem; }
+  .crypto-dashboard_image { border-radius: 10px; }
+  .crypto-dashboard_image + .crypto-dashboard_image { margin-top: 1.5rem; }
+  .crypto-hero_grid { grid-template-columns: 1fr; gap: 3rem; padding: 7.5rem 0 3.5rem; }
+  .crypto-hero_phone { width: 62%; justify-self: center; order: 0; }
+  .crypto-sitemap { max-width: 25rem; margin-top: 3rem; }
+  /* No sliding on phones: all six wireframes in two columns */
+  .layout414_content-bottom { width: 100%; overflow: visible; }
+  .crypto-wireframes { grid-auto-flow: row; grid-template-columns: 1fr 1fr; width: 100%; transform: none !important; }
+  .crypto-wireframes .layout414_image-wrapper { width: auto; }
+}

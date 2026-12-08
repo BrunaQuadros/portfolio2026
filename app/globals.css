@@ -3,6 +3,9 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Stacking case study cards (ProjectStack): from 1280px wide, tall enough for a
+   whole card (701px + the 40px stop), and only if motion is allowed. */
+@custom-variant stack (@media (min-width: 80rem) and (min-height: 750px) and (prefers-reduced-motion: no-preference));
 
 @theme inline {
   --color-background: var(--background);
@@ -52,6 +55,10 @@
   --font-display: var(--font-inter-display);
   /* Handwritten annotations over a diagram (eco.mio process hover). */
   --font-handwritten: var(--font-caveat);
+  /* Homepage only: closing section heading, then the statement paragraphs
+     and pill buttons. */
+  --font-closing-heading: var(--font-plus-jakarta-sans);
+  --font-inter-optical: var(--font-inter-optical);
 
   /* Greys switch with the theme: the real values live in :root (light) and
      .dark below, so every bg-/text-portfolio-grey-* class flips on its own.
@@ -69,7 +76,7 @@
   --color-portfolio-ink: #121212;
   /* Portfolio accent (owner's pick, 2026-11-23): the hero highlight and the
      header link hover. Switches with the theme like the greys. */
-  --color-portfolio-burgundy: var(--portfolio-burgundy);
+  --color-portfolio-green: var(--portfolio-green);
 
   --color-faircado-pink-400: #ff80a4;
   --color-faircado-pink-500: #ff5182;
@@ -97,6 +104,12 @@
      app icon. */
   --color-claude-orange-500: #d97757;
   --color-github-purple-500: #893cb9;
+
+  /* Invest Like a Woman case study: wine and pink from the logo (Figma, ILG
+     Platform DS), berry from the product's own accent. */
+  --color-ilw-wine-900: #370305;
+  --color-ilw-berry-600: #bc1e72;
+  --color-ilw-pink-200: #ffd5f0;
 
   --radius-case-md: 12px;
   --radius-case-lg: 20px;
@@ -155,7 +168,7 @@
       rotate: 10deg;
     }
   }
-  /* Homepage hero "product designer" hover card (HeroBrowserCard), looping while
+  /* Homepage hero browser window (HeroBrowserCard), looping while
      hovered, used with motion-safe:. The black button and cursor move as one:
      they glide across, press like a click and glide back; the whole card
      floats gently. */
@@ -219,7 +232,7 @@
   --portfolio-grey-500: #737373;
   --portfolio-grey-600: #5e5f5d;
   --portfolio-grey-900: #121212;
-  --portfolio-burgundy: #c02c64;
+  --portfolio-green: #35800f;
 }
 
 :root {
@@ -268,9 +281,9 @@
   --portfolio-grey-500: #8c8c8c;
   --portfolio-grey-600: #a3a3a3;
   --portfolio-grey-900: #f2f2f2;
-  /* Same hue as #c02c64, a touch lighter: 5.2:1 on the dark page (the
-     light value is only 3.5:1 there, too low for the 16px header links). */
-  --portfolio-burgundy: #d95989;
+  /* The exact faircado-green-500: 8:1+ on the dark page. Too light for
+     text on white (2.2:1), so the light theme uses a darker shade of it. */
+  --portfolio-green: #52c517;
   color-scheme: dark;
   /* Page and card surfaces follow the portfolio greys. */
   --background: var(--portfolio-grey-25);
