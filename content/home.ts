@@ -175,7 +175,7 @@ export const home = {
     {
       href: "/case-studies/invest-like-a-woman",
       // To publish: remove this line, add the case study back to
-      // caseStudyOrder.ts, and remove `robots` from its page.tsx.
+      // caseStudyOrder.ts, and remove `robots` and `notFound` from its page.tsx.
       comingSoonLabel: "Coming soon",
       company: {
         logo: { src: "/images/case-studies/invest-like-a-woman/logo.svg", alt: "" },

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { investLikeAWoman } from "@/content/projects/invest-like-a-woman";
 import { NextProjectSection } from "@/components/case-study/NextProjectSection";
 import { OverviewPanel } from "@/components/case-study/OverviewPanel";
@@ -30,6 +31,10 @@ export const metadata: Metadata = {
 };
 
 export default function InvestLikeAWomanCaseStudyPage() {
+  // Coming soon: the draft only opens on your own computer (npm run dev). The
+  // live site shows "page not found". Remove these lines when publishing.
+  if (process.env.NODE_ENV === "production") notFound();
+
   const { meta, hero, roleInfo, context, approach, solution, sectionNav } = investLikeAWoman;
 
   return (
