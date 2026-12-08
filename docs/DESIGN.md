@@ -33,6 +33,11 @@ Defined in `app/globals.css` under `@theme inline`, used via Tailwind utilities 
 | `eco-mio-yellow-400` | `#edd96a` | eco.mio process diagrams: the PM lane (highlighted lane), its nodes and labels. Added 2026-11-04 |
 | `eco-mio-green-600` | `#3e8e6a` | eco.mio process diagrams: the selected Figma screen. Added 2026-11-04 |
 | `eco-mio-yellow-300` | `#ffe45e` | Handwritten hover annotations on the eco.mio process diagram (loops, "2h" / "3h"). Added 2026-11-07, owner's spec |
+| `ilg-ink` | `#2a1a22` | Invest Like a Girl brand: the /ILG hero background. Added 2026-11-25 |
+| `ilg-paper` | `#fbf7f4` | Invest Like a Girl brand: /ILG headline and body text. Added 2026-11-25 |
+| `ilg-berry` | `#bc1e72` | Invest Like a Girl brand accent: /ILG button. Added 2026-11-25 |
+| `ilg-berry-deep` | `#8a1554` | Invest Like a Girl: /ILG button hover. Added 2026-11-25 |
+| `ilg-pink` | `#f2b6d0` | Invest Like a Girl: /ILG typed word, caret and focus rings. Added 2026-11-25 |
 | `claude-orange-500` | `#d97757` | Claude Code logo tile (eco.mio tool stack card), white mark on top. Added 2026-11-04 |
 | `github-purple-500` | `#893cb9` | GitHub logo tile (eco.mio tool stack card), sampled from the owner's GitHub app icon. Added 2026-11-04 |
 
@@ -46,6 +51,7 @@ The `portfolio-pink-500` token is the portfolio's own accent. The `faircado-*` c
 
 - Body/heading font: **Manrope** (`--font-manrope`, loaded via `next/font/google` in `app/layout.tsx`), used for all case study copy, headings, and card titles.
 - Display font for large numbered section labels ("01/", "02/", "03/") and background outline numbers: **Inter** (`--font-inter-display`).
+- Invest Like a Girl headline font, only on the /ILG page: **Source Serif 4** semibold italic (`font-ilg-serif`, loaded with `next/font/google` in `app/ILG/page.tsx`). Added 2026-11-25.
 - Diegetic app-UI font, used only for mockup elements that reproduce real in-app copy (e.g. the Momentum urgency tip callouts) instead of the portfolio's own voice: **Hanken Grotesk** (`--font-hanken-grotesk`), matching the actual Faircado app's typeface per Figma.
 - Homepage hero wrapping (2026-12-08, owner's direction): no fixed line breaks, every line takes as many words as fit. From `lg:` the heading runs 40px wider on the right, to the edge of the cards.
 - Homepage only (added 2026-12-08, owner asked for an exact match of the reference's type): **Plus Jakarta Sans** semibold for the heading (`font-closing-heading`) and **Inter** at its Display optical size (`font-inter-optical`) for the pill buttons. The statement paragraphs, section title and archive captions are Manrope (paragraphs: medium 40px / 1.5, `tracking-[-0.03em]`, `portfolio-grey-900`, key words in bold; the owner tried Inter and grey text and went back). Don't use them elsewhere; Manrope stays the heading font.
