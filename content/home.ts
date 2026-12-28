@@ -86,7 +86,7 @@ export const home = {
     },
   },
   hero: {
-    // Reads: "Hi, I'm Bruna, senior product designer with work across
+    // Reads: "Hi, I'm Bruna, product designer with work across
     // consumer apps, B2B SaaS, and EdTech" (Dec 2026 wording, no emojis;
     // only the portrait photo stays inline.)
     // 3D waving hand before "Hi": Apple emoji pose rendered in a soft 3D
@@ -103,7 +103,7 @@ export const home = {
       alt: "Portrait of Bruna",
     },
     // In green
-    accent: "senior product designer",
+    accent: "product designer",
     across: "with work across",
     // The small browser window (HeroBrowserCard) sits between these two
     fields: "consumer apps, B2B SaaS, and",
